@@ -1,0 +1,320 @@
+
+        /* 
+          ========================================
+          VARIABLES CSS (DESIGN TOKENS)
+          ========================================
+          Aquí definimos la paleta de colores y configuraciones globales.
+          Si quieres cambiar el color de todo el sitio, solo lo cambias aquí.
+        */
+        :root {
+            /* Paleta Solicitada */
+            --primary: #4f14b9;
+            --secondary: #19027a;
+            --accent-1: #0cb0b2;
+            --accent-2: #0081be;
+            --variant: #5621ad;
+
+            /* Colores Base para el diseño oscuro */
+            --bg-body: #05010a;
+            /* Un fondo casi negro pero con tinte púrpura */
+            --bg-card: #130426;
+            --text-main: #ffffff;
+            --text-muted: #b3b3b3;
+
+            /* Espaciado y Tipografía */
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --container-width: 1200px;
+            --transition: all 0.3s ease;
+            /* Transición suave para efectos */
+        }
+
+        /* 
+          ========================================
+          RESET Y ESTILOS BASE
+          ========================================
+          Eliminamos márgenes por defecto y configuramos el box-sizing
+          para que el padding no aumente el tamaño total de los elementos.
+        */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Evita scroll horizontal indeseado */
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Contenedor centralizado para limitar el ancho en pantallas grandes */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 
+          ========================================
+          HEADER & NAVEGACIÓN
+          ========================================
+        */
+        header {
+            background-color: rgba(25, 2, 122, 0.8);
+            /* Secundario con transparencia */
+            backdrop-filter: blur(10px);
+            /* Efecto de vidrio esmerilado (Glassmorphism) */
+            position: fixed;
+            /* Se queda fijo al hacer scroll */
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            color: transparent;
+            /* Texto transparente para mostrar el gradiente */
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        /* Efecto Hover en enlaces */
+        .nav-links a:hover {
+            color: var(--accent-1);
+        }
+
+        /* 
+          ========================================
+          HERO SECTION (SECCIÓN PRINCIPAL)
+          ========================================
+        */
+        .hero {
+            height: 100vh;
+            /* Ocupa toda la altura de la pantalla */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            /* Gradiente complejo usando las variables */
+            background: radial-gradient(circle at center, var(--variant) 0%, var(--bg-body) 70%);
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 5rem);
+            /* Tipografía fluida responsive */
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-content span {
+            color: var(--accent-1);
+            /* Destacamos "Atalaya" con el acento */
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--primary), var(--accent-2));
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(12, 176, 178, 0.3);
+            /* Sombra brillante */
+            transition: var(--transition);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-5px);
+            /* Se mueve hacia arriba */
+            box-shadow: 0 15px 30px rgba(12, 176, 178, 0.5);
+        }
+
+        /* 
+        ========================================
+        SECCIÓN DE GALERÍA (GRID)
+        ========================================
+        */
+        .gallery {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+
+        .section-title span {
+            border-bottom: 3px solid var(--accent-1);
+        }
+
+        /* CSS Grid: La forma moderna de hacer layouts */
+        .cards-grid {
+            display: grid;
+            /* Crea columnas automáticas. Mínimo 280px, máximo lo que sobre */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* 
+          ========================================
+          TARJETAS (CARDS)
+          ========================================
+        */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 40px 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 300px;
+        }
+
+        /* Elemento decorativo en la tarjeta */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        /* Efectos Hover en la tarjeta */
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--variant);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover::before {
+            background: var(--accent-1);
+            /* Cambia de color al hacer hover */
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent-2);
+        }
+
+        .card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .card-link {
+            font-weight: 600;
+            color: var(--accent-1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 
+          ========================================
+          FOOTER
+          ========================================
+        */
+        footer {
+            background-color: #020105;
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* 
+          ========================================
+          RESPONSIVE (MÓVIL)
+          ========================================
+          Ajustes específicos para pantallas pequeñas
+        */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                height: auto;
+                padding: 20px 0;
+            }
+
+            .nav-links {
+                margin-top: 20px;
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }

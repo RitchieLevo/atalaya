@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sala de Cívica e Historia - La Atalaya Cultural">
+
+    <title>Cívica e Historia | La Atalaya Cultural</title>
+
+    <!-- Importación de fuentes Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Enlazar estilos principales -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="salas.css">
+</head>
+
+<body>
+
+    <!-- 
+    HEADER: 
+    Barra de navegación principal que se hereda del index.html
+    Permite al usuario volver al inicio o navegar a otras salas
+    -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">LA ATALAYA</a>
+                <ul class="nav-links">
+                    <li><a href="index.html#hero">Inicio</a></li>
+                    <li><a href="index.html#salas">Salas</a></li>
+                    <li><a href="civicaHistoria.html">Cívica e Historia</a></li>
+                    <li><a href="#">Matemáticas</a></li>
+                    <li><a href="#">Química</a></li>
+                    <li><a href="#">Español</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN: Contenido principal de la sala -->
+    <main>
+
+        <!-- 
+        SECCIÓN HERO DE LA SALA:
+        Presentación impactante del nombre y descripción de la sala.
+        Similar al hero principal pero con datos específicos de la sala.
+        -->
+        <section class="hero-sala">
+            <div class="container hero-sala-content">
+                <h1>Cívica e <span>Historia</span></h1>
+                <p>Un viaje a través del tiempo donde descubrirás cómo se formaron nuestras civilizaciones,
+                    las grandes transformaciones políticas y el significado de la ciudadanía en el mundo moderno.</p>
+                <div class="sala-info">
+                    <span class="info-badge">📚 Educativo</span>
+                    <span class="info-badge">🌍 Global</span>
+                    <span class="info-badge">⏰ Interactivo</span>
+                </div>
+            </div>
+            <!-- Elemento decorativo para efecto visual -->
+            <div class="decoration-circle"></div>
+        </section>
+
+        <!-- 
+        SECCIÓN DE CONTENIDO PRINCIPAL:
+        Información general sobre la sala de Cívica e Historia
+        -->
+        <section class="sala-intro">
+            <div class="container">
+                <div class="intro-content">
+                    <h2>Bienvenido a la Sala de Cívica e Historia</h2>
+                    <p>
+                        Esta sala te invita a explorar los momentos más importantes que han moldeado
+                        nuestra sociedad. Desde las antiguas civilizaciones hasta la modernidad, cada
+                        rincón de este espacio cuenta historias de valentía, descubrimiento y transformación.
+                    </p>
+                    <p>
+                        Aprenderás sobre sistemas políticos, movimientos sociales, personajes históricos
+                        clave y cómo el civismo ha sido fundamental en la construcción de nuestro mundo actual.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+        SECCIÓN DE VIDEO EXPLICATIVO:
+        Aquí irá el video que subirás posteriormente.
+        He dejado indicaciones claras en los comentarios para que sepas exactamente dónde reemplazar.
+        -->
+        <section class="video-explicativo">
+            <div class="container">
+                <h2>Video Explicativo</h2>
+                <p class="video-subtitle">Aprende los conceptos fundamentales de cívica e historia</p>
+
+                <!-- 
+                ESPACIO PARA EL VIDEO:
+                INSTRUCCIONES PARA INSERTAR EL VIDEO:
+                
+                Opción 1: Si tienes un archivo de video local (.mp4, .webm, etc.)
+                ────────────────────────────────────────────────────────────────
+                Reemplaza el comentario de abajo con:
+                <video controls class="video-player">
+                    <source src="ruta/del/video/civica-historia.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video.
+                </video>
+                
+                Opción 2: Si quieres incrustar desde YouTube
+                ────────────────────────────────────────────────────────────────
+                Reemplaza el comentario de abajo con:
+                <iframe class="video-player" 
+                        src="https://www.youtube.com/embed/VIDEO_ID_AQUI" 
+                        frameborder="0" 
+                        allowfullscreen>
+                </iframe>
+                
+                Opción 3: Si quieres incrustar desde Vimeo
+                ────────────────────────────────────────────────────────────────
+                Reemplaza el comentario de abajo con:
+                <iframe class="video-player" 
+                        src="https://player.vimeo.com/video/VIDEO_ID_AQUI" 
+                        frameborder="0" 
+                        allowfullscreen>
+                </iframe>
+                
+                ────────────────────────────────────────────────────────────────
+                NOTA: El CSS ya está configurado para que el video sea responsive
+                y se adapte a cualquier tamaño de pantalla.
+                ────────────────────────────────────────────────────────────────
+                -->
+
+                <div class="video-container">
+                    <video controls class="video-player">
+                        <source src="videos/Sala 2.mp4" type="video/mp4">
+                        Tu navegador no soporta la reproducción de video.
+                    </video>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+        SECCIÓN ADICIONAL: Temas cubiertos
+        Organiza los principales temas de la sala
+        -->
+        <section class="temas-cubiertos">
+            <div class="container">
+                <h2>Temas que Exploraremos</h2>
+                <div class="temas-grid">
+                    <article class="tema-card">
+                        <div class="tema-icon">🏛️</div>
+                        <h3>Civilizaciones Antiguas</h3>
+                        <p>Mesopotamia, Egipto, Grecia y Roma: las bases de nuestra cultura occidental.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">⚔️</div>
+                        <h3>Edad Media</h3>
+                        <p>El feudalismo, los reinos europeos y la formación de las naciones modernas.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">🔬</div>
+                        <h3>Era Moderna</h3>
+                        <p>Renacimiento, Ilustración y la Revolución Científica que cambió el mundo.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">🌐</div>
+                        <h3>Época Contemporánea</h3>
+                        <p>Revoluciones industriales, mundiales y el mundo globalizado actual.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">🏛️</div>
+                        <h3>Sistemas Políticos</h3>
+                        <p>Democracia, monarquía, república y formas de gobierno en la historia.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">👥</div>
+                        <h3>Civismo y Ciudadanía</h3>
+                        <p>Derechos, deberes y responsabilidades del ciudadano moderno.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 
+    FOOTER: 
+    Pie de página consistente con el diseño principal
+    -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">&copy; 2026 La Atalaya Cultural. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

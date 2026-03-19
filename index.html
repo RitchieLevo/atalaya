@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Metaetiqueta para SEO básico -->
+    <meta name="description" content="Bienvenido a La Atalaya Cultural, un museo virtual de conocimiento.">
+
+    <title>La Atalaya Cultural | Museo Web</title>
+
+    <!-- 
+    IMPORTACIÓN DE FUENTES:
+    Usamos Google Fonts. 'Montserrat' para títulos (moderna y geométrica) 
+    e 'Inter' para el cuerpo de texto (excelente legibilidad en pantallas).
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800&display=swap"rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- 
+    HEADER: 
+    Contiene la identidad del sitio y la navegación principal.
+    Usamos <nav> semántico para los enlaces.
+    -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">LA ATALAYA</a>
+                <ul class="nav-links">
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#salas">Salas</a></li>
+                    <li><a href="#">Nosotros</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN: El contenido principal de la página.
+    -->
+    <main>
+
+        <!-- HERO SECTION: 
+        La primera impresión. Diseñada para captar la atención inmediatamente.
+        -->
+        <section id="hero" class="hero">
+            <div class="container hero-content">
+                <h1>Explora el Universo del <br><span>Conocimiento</span></h1>
+                <p>Bienvenido a La Atalaya Cultural. Un espacio digital donde la historia, la ciencia y las letras
+                    convergen en una experiencia inmersiva.</p>
+                <a href="#salas" class="btn-cta">Entrar al Museo</a>
+            </div>
+        </section>
+
+        <!-- GALERÍA DE SALAS: 
+        Usamos una sección semántica para agrupar las diferentes áreas temáticas.
+        -->
+        <section id="salas" class="gallery">
+            <div class="container">
+                <h2 class="section-title"><span>Nuestras Salas</span></h2>
+
+                <!-- GRID: Contenedor flexible para las tarjetas -->
+                <div class="cards-grid">
+
+                    <!-- Tarjeta 1: Cívica e Historia -->
+                    <article class="card">
+                        <div>
+                            <div class="card-icon">🏛️</div>
+                            <h3>Cívica e Historia</h3>
+                            <p>Un viaje a través del tiempo para entender nuestras raíces, las grandes civilizaciones y
+                                el deber ciudadano.</p>
+                        </div>
+                        <a href="civicaHistoria.html" class="card-link">Visitar Sala &rarr;</a>
+                    </article>
+
+                    <!-- Tarjeta 2: Matemáticas -->
+                    <article class="card">
+                        <div>
+                            <div class="card-icon">📐</div>
+                            <h3>Matemáticas</h3>
+                            <p>Descubre la belleza de los números, la geometría y la lógica que estructura nuestro
+                                universo.</p>
+                        </div>
+                        <a href="mate.html" class="card-link">Visitar Sala &rarr;</a>
+                    </article>
+
+                    <!-- Tarjeta 3: Química -->
+                    <article class="card">
+                        <div>
+                            <div class="card-icon">⚗️</div>
+                            <h3>Química</h3>
+                            <p>Explora la materia, sus transformaciones y las reacciones que hacen posible la vida tal
+                                como la conocemos.</p>
+                        </div>
+                        <a href="quimica.html" class="card-link">Visitar Sala &rarr;</a>
+                    </article>
+
+                    <!-- Tarjeta 4: Español -->
+                    <article class="card">
+                        <div>
+                            <div class="card-icon">📚</div>
+                            <h3>Español</h3>
+                            <p>Sumérgete en la riqueza del idioma, la literatura universal y el poder de la palabra
+                                escrita.</p>
+                        </div>
+                        <a href="espanol.html" class="card-link">Visitar Sala &rarr;</a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER: 
+         Pie de página con información legal o de contacto.
+    -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">&copy; 2026 La Atalaya Cultural. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,433 @@
+/*
+  ========================================
+  ESTILOS ESPECÍFICOS PARA LAS SALAS
+  ========================================
+  Este archivo complementa style.css con estilos
+  específicos para las páginas de cada sala.
+*/
+
+/* 
+  ========================================
+  HERO SECTION DE LAS SALAS
+  ========================================
+  Similar al hero del índice pero con ajustes
+  para salas individuales
+*/
+.hero-sala {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px;
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-sala-content h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    animation: fadeInDown 0.8s ease;
+}
+
+.hero-sala-content span {
+    color: var(--accent-1);
+}
+
+.hero-sala-content p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+    animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+/* Animaciones */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Badges informativos */
+.sala-info {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.info-badge {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(12, 176, 178, 0.3);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+}
+
+.info-badge:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--accent-1);
+}
+
+/* Elemento decorativo circular */
+.decoration-circle {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(12, 176, 178, 0.1);
+    border-radius: 50%;
+    bottom: -50px;
+    right: -50px;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-30px);
+    }
+}
+
+/* 
+  ========================================
+  SECCIÓN DE INTRODUCCIÓN
+  ========================================
+*/
+.sala-intro {
+    padding: 80px 0;
+    background-color: var(--bg-body);
+}
+
+.intro-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.intro-content h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: var(--accent-1);
+}
+
+.intro-content p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+/* 
+  ========================================
+  SECCIÓN DE VIDEO EXPLICATIVO
+  ========================================
+*/
+.video-explicativo {
+    padding: 80px 0;
+    background: linear-gradient(180deg, rgba(79, 20, 185, 0.1) 0%, transparent 100%);
+}
+
+.video-explicativo h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 15px;
+    color: var(--text-main);
+}
+
+.video-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 50px;
+}
+
+/* Contenedor responsivo para video */
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-bottom: 56.25%;
+    /* Relación de aspecto 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    background-color: #000;
+}
+
+/* Para videos HTML5 */
+.video-container video,
+/* Para iframes de YouTube, Vimeo, etc. */
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Placeholder mientras se carga el video */
+.video-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.placeholder-content {
+    text-align: center;
+    color: var(--text-main);
+}
+
+.play-icon {
+    display: block;
+    font-size: 4rem;
+    margin-bottom: 20px;
+    opacity: 0.7;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.placeholder-content p {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.placeholder-content small {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* 
+  ========================================
+  SECCIÓN DE TEMAS CUBIERTOS
+  ========================================
+*/
+.temas-cubiertos {
+    padding: 80px 0;
+    background-color: var(--bg-body);
+}
+
+.temas-cubiertos h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 60px;
+    color: var(--text-main);
+}
+
+.temas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* Tarjetas de temas */
+.tema-card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto decorativo en hover */
+.tema-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: var(--transition);
+}
+
+.tema-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--variant);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.tema-card:hover::before {
+    transform: scaleX(1);
+}
+
+.tema-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.tema-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: var(--accent-1);
+}
+
+.tema-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* 
+  ========================================
+  RESPONSIVE (MÓVIL)
+  ========================================
+*/
+@media (max-width: 768px) {
+    .hero-sala {
+        min-height: 70vh;
+    }
+
+    .hero-sala-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-sala-content p {
+        font-size: 1rem;
+    }
+
+    .sala-info {
+        gap: 10px;
+    }
+
+    .info-badge {
+        font-size: 0.8rem;
+        padding: 8px 15px;
+    }
+
+    .sala-intro {
+        padding: 60px 0;
+    }
+
+    .intro-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .video-explicativo {
+        padding: 60px 0;
+    }
+
+    .video-explicativo h2 {
+        font-size: 1.8rem;
+    }
+
+    .temas-cubiertos {
+        padding: 60px 0;
+    }
+
+    .temas-cubiertos h2 {
+        font-size: 1.8rem;
+    }
+
+    .temas-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .tema-card {
+        padding: 30px 20px;
+    }
+
+    .tema-icon {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-sala {
+        min-height: 50vh;
+    }
+
+    .hero-sala-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .sala-info {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .info-badge {
+        width: 100%;
+    }
+
+    .intro-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .intro-content p {
+        font-size: 1rem;
+    }
+
+    .video-explicativo h2 {
+        font-size: 1.5rem;
+    }
+
+    .temas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tema-icon {
+        font-size: 1.8rem;
+    }
+
+    .tema-card h3 {
+        font-size: 1.1rem;
+    }
+}

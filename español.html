@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sala de Español - La Atalaya Cultural">
+
+    <title>Español | La Atalaya Cultural</title>
+
+    <!-- Importación de fuentes Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Enlazar estilos principales -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="salas.css">
+    <link rel="stylesheet" href="espanol.css">
+    <style>
+
+
+/* 
+  ========================================
+  ESTILOS ESPECÍFICOS PARA LA SALA DE ESPAÑOL
+  ========================================
+  Estilos adicionales para la sección del guion
+  y contenido específico de esta sala
+*/
+
+/* 
+  ========================================
+  SECCIÓN DEL GUION
+  ========================================
+*/
+.guion-section {
+    padding: 80px 0;
+    background: linear-gradient(180deg, rgba(79, 20, 185, 0.05) 0%, transparent 100%);
+}
+
+.guion-section h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 15px;
+    color: var(--text-main);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 60px;
+}
+
+/* TARJETAS DEL GUION */
+.guion-card {
+    margin-bottom: 80px;
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 50px;
+    transition: var(--transition);
+}
+
+.guion-card:hover {
+    border-color: var(--accent-1);
+    box-shadow: 0 15px 40px rgba(12, 176, 178, 0.15);
+}
+
+/* Alternancia de layout (imagen a izquierda y derecha) */
+.guion-card.alternate .guion-content-wrapper {
+    flex-direction: row-reverse;
+}
+
+.guion-content-wrapper {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.guion-text {
+    flex: 1;
+}
+
+.guion-text h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--accent-1);
+    margin-bottom: 20px;
+}
+
+.guion-text p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.guion-image {
+    flex: 1;
+}
+
+.guion-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+}
+
+.guion-image img:hover {
+    transform: scale(1.02);
+}
+
+/* LISTA DE USOS */
+.guion-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.guion-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.guion-list li:last-child {
+    border-bottom: none;
+}
+
+.guion-list strong {
+    color: var(--accent-1);
+    font-weight: 600;
+}
+
+/* TABLA DE COMPARACIÓN */
+.comparison-table {
+    margin-top: 30px;
+}
+
+.comparison-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.comparison-item {
+    background: rgba(79, 20, 185, 0.1);
+    border-left: 4px solid var(--accent-1);
+    padding: 20px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.comparison-item:hover {
+    background: rgba(79, 20, 185, 0.15);
+    transform: translateY(-5px);
+}
+
+.comparison-item strong {
+    color: var(--accent-1);
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.comparison-item p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.comparison-item em {
+    color: rgba(12, 176, 178, 0.8);
+    font-style: italic;
+    display: block;
+    margin-top: 10px;
+}
+
+/* LISTA DE EJEMPLOS */
+.examples-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.example-item {
+    background: rgba(12, 176, 178, 0.08);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 3px solid var(--accent-2);
+}
+
+.example-item h4 {
+    color: var(--accent-2);
+    font-size: 1rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.example-item p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 5px 0;
+}
+
+/* LISTA DE REGLAS */
+.rules-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.rule-item {
+    display: flex;
+    gap: 15px;
+    background: rgba(86, 33, 173, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(86, 33, 173, 0.2);
+}
+
+.rule-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--primary), var(--variant));
+    border-radius: 50%;
+    color: var(--text-main);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.rule-item p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.rule-item strong {
+    color: var(--accent-1);
+}
+
+/* 
+  ========================================
+  RESPONSIVE PARA SECCIÓN DEL GUION
+  ========================================
+*/
+@media (max-width: 768px) {
+    .guion-section {
+        padding: 60px 0;
+    }
+
+    .guion-section h2 {
+        font-size: 1.8rem;
+    }
+
+    .section-subtitle {
+        font-size: 1rem;
+        margin-bottom: 40px;
+    }
+
+    .guion-card {
+        padding: 30px 20px;
+        margin-bottom: 50px;
+    }
+
+    .guion-content-wrapper {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .guion-card.alternate .guion-content-wrapper {
+        flex-direction: column;
+    }
+
+    .guion-text h3 {
+        font-size: 1.5rem;
+    }
+
+    .comparison-row {
+        grid-template-columns: 1fr;
+    }
+
+    .examples-list {
+        grid-template-columns: 1fr;
+    }
+
+    .rules-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .guion-section {
+        padding: 40px 0;
+    }
+
+    .guion-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .guion-card {
+        padding: 20px;
+        margin-bottom: 40px;
+        border-radius: 12px;
+    }
+
+    .guion-text h3 {
+        font-size: 1.2rem;
+    }
+
+    .guion-text p {
+        font-size: 0.9rem;
+    }
+
+    .guion-list li {
+        padding: 10px 0;
+        font-size: 0.85rem;
+    }
+
+    .comparison-item,
+    .example-item,
+    .rule-item {
+        padding: 15px;
+    }
+
+    .rule-item {
+        gap: 10px;
+    }
+
+    .rule-number {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- 
+    HEADER: 
+    Barra de navegación principal que se hereda del index.html
+    Permite al usuario volver al inicio o navegar a otras salas
+    -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">LA ATALAYA</a>
+                <ul class="nav-links">
+                    <li><a href="index.html#hero">Inicio</a></li>
+                    <li><a href="index.html#salas">Salas</a></li>
+                    <li><a href="civicaHistoria.html">Cívica e Historia</a></li>
+                    <li><a href="matematicas.html">Matemáticas</a></li>
+                    <li><a href="quimica.html">Química</a></li>
+                    <li><a href="espanol.html">Español</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN: Contenido principal de la sala -->
+    <main>
+
+        <!-- 
+        SECCIÓN HERO DE LA SALA:
+        Presentación impactante del nombre y descripción de la sala de Español.
+        Similar al hero principal pero con datos específicos de esta sala.
+        -->
+        <section class="hero-sala">
+            <div class="container hero-sala-content">
+                <h1>Celebra la Riqueza de Nuestra <span>Lengua</span></h1>
+                <p>Explora la belleza del español a través de la literatura, la poesía, el arte de la narración 
+                   y la expresión cultural. Descubre cómo las palabras dan forma a nuestras historias y emociones.</p>
+                <div class="sala-info">
+                    <span class="info-badge">📚 Literario</span>
+                    <span class="info-badge">✍️ Creativo</span>
+                    <span class="info-badge">🗣️ Lingüístico</span>
+                </div>
+            </div>
+            <!-- Elemento decorativo para efecto visual -->
+            <div class="decoration-circle"></div>
+        </section>
+
+        <!-- 
+        SECCIÓN DE CONTENIDO PRINCIPAL:
+        Información general sobre la sala de Español
+        -->
+        <section class="sala-intro">
+            <div class="container">
+                <div class="intro-content">
+                    <h2>Bienvenido a la Sala de Español</h2>
+                    <p>
+                        El español es una lengua viva, dinámica y rica en expresiones, matices y significados. 
+                        En esta sala exploraremos no solo la estructura del lenguaje, sino también su poder para 
+                        comunicar emociones, historias y experiencias humanas.
+                    </p>
+                    <p>
+                        Desde los clásicos de la literatura hispana hasta las formas modernas de expresión, 
+                        descubrirás cómo el español ha evolucionado a lo largo de los siglos y sigue siendo 
+                        una herramienta poderosa para la comunicación, la creatividad y la conexión humana.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+        SECCIÓN: EL GUION
+        Información detallada sobre el guion con imágenes y texto
+        -->
+        <section class="guion-section">
+            <div class="container">
+                <h2>El Guion: Señal de Vida en la Escritura</h2>
+                <p class="section-subtitle">Conoce uno de los signos de puntuación más versátiles del español</p>
+
+                <!-- CARD 1: Introducción al guion -->
+                <div class="guion-card">
+                    <div class="guion-content-wrapper">
+                        <div class="guion-text">
+                            <h3>¿Qué es el Guion?</h3>
+                            <p>
+                                El guion (-) es un signo ortográfico utilizado en la escritura española. 
+                                No debe confundirse con la raya (—) o el menos (−). El guion es más corto 
+                                y tiene usos específicos en la lengua española.
+                            </p>
+                            <p>
+                                Es una herramienta fundamental para la claridad y la precisión en la escritura, 
+                                permitiendo conectar palabras, separar sílabas y dividir palabras al final de línea.
+                            </p>
+                        </div>
+                        <div class="guion-image">
+                            <img src="images/guion-intro.jpg" alt="Ejemplo del guion en escritura">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2: Usos principales del guion -->
+                <div class="guion-card alternate">
+                    <div class="guion-content-wrapper">
+                        <div class="guion-image">
+                            <img src="images/guion-usos.jpg" alt="Usos del guion en español">
+                        </div>
+                        <div class="guion-text">
+                            <h3>Usos Principales del Guion</h3>
+                            <ul class="guion-list">
+                                <li>
+                                    <strong>Palabras compuestas:</strong> 
+                                    teórico-práctico, físico-químico
+                                </li>
+                                <li>
+                                    <strong>Prefijos y sufijos:</strong> 
+                                    anti-, -mente, pre-
+                                </li>
+                                <li>
+                                    <strong>División de palabras:</strong> 
+                                    Al final de línea: pala-bra, cons-titución
+                                </li>
+                                <li>
+                                    <strong>Rangos numéricos:</strong> 
+                                    págs. 10-15, 2010-2026
+                                </li>
+                                <li>
+                                    <strong>Conexión de ideas:</strong> 
+                                    relación causa-efecto
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3: Guion vs. Raya vs. Menos -->
+                <div class="guion-card">
+                    <div class="guion-content-wrapper">
+                        <div class="guion-text">
+                            <h3>Diferencias Importantes</h3>
+                            <p>
+                                Es común confundir el guion con otros signos similares. 
+                                Aquí te mostramos las diferencias:
+                            </p>
+                            <div class="comparison-table">
+                                <div class="comparison-row">
+                                    <div class="comparison-item">
+                                        <strong>Guion (-)</strong>
+                                        <p>Corto, une palabras o divide al final de línea</p>
+                                        <em>Ejemplo: físico-químico</em>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <strong>Raya (—)</strong>
+                                        <p>Largo, se usa en diálogos e incisos</p>
+                                        <em>Ejemplo: —¿Cómo estás? —Bien</em>
+                                    </div>
+                                    <div class="comparison-item">
+                                        <strong>Menos (−)</strong>
+                                        <p>Signo matemático para resta</p>
+                                        <em>Ejemplo: 10 − 5 = 5</em>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="guion-image">
+                            <img src="images/guion-diferencias.jpg" alt="Diferencias entre guion, raya y menos">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 4: Ejemplos prácticos -->
+                <div class="guion-card alternate">
+                    <div class="guion-content-wrapper">
+                        <div class="guion-image">
+                            <img src="images/guion-ejemplos.jpg" alt="Ejemplos prácticos del uso del guion">
+                        </div>
+                        <div class="guion-text">
+                            <h3>Ejemplos Prácticos</h3>
+                            <div class="examples-list">
+                                <div class="example-item">
+                                    <h4>Palabras Compuestas:</h4>
+                                    <p>• teórico-práctico</p>
+                                    <p>• histórico-geográfico</p>
+                                    <p>• lingüístico-cultural</p>
+                                </div>
+                                <div class="example-item">
+                                    <h4>Rangos:</h4>
+                                    <p>• páginas 45-67</p>
+                                    <p>• siglos XVI-XVII</p>
+                                    <p>• años 2000-2026</p>
+                                </div>
+                                <div class="example-item">
+                                    <h4>División de Palabras:</h4>
+                                    <p>• cons-titución</p>
+                                    <p>• des-a-rro-llo</p>
+                                    <p>• es-pec-ta-cu-lar</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 5: Reglas y normas -->
+                <div class="guion-card">
+                    <div class="guion-content-wrapper">
+                        <div class="guion-text">
+                            <h3>Reglas de la RAE</h3>
+                            <p>
+                                La Real Academia Española (RAE) establece normas claras sobre el uso del guion:
+                            </p>
+                            <div class="rules-list">
+                                <div class="rule-item">
+                                    <span class="rule-number">1</span>
+                                    <p><strong>No llevar espacio:</strong> El guion nunca va separado por espacios (no-ficción, no — ficción)</p>
+                                </div>
+                                <div class="rule-item">
+                                    <span class="rule-number">2</span>
+                                    <p><strong>División silábica:</strong> Seguir la división de sílabas naturales de la palabra</p>
+                                </div>
+                                <div class="rule-item">
+                                    <span class="rule-number">3</span>
+                                    <p><strong>Evitar ambigüedad:</strong> Usar cuando sea necesario para claridad</p>
+                                </div>
+                                <div class="rule-item">
+                                    <span class="rule-number">4</span>
+                                    <p><strong>Consistencia:</strong> Mantener uniformidad en su uso a lo largo del texto</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="guion-image">
+                            <img src="images/guion-rae.jpg" alt="Normas de la RAE para el guion">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 
+        SECCIÓN ADICIONAL: Temas cubiertos en la sala
+        -->
+        <section class="temas-cubiertos">
+            <div class="container">
+                <h2>Más Temas en la Sala de Español</h2>
+                <div class="temas-grid">
+                    <article class="tema-card">
+                        <div class="tema-icon">📖</div>
+                        <h3>Literatura Clásica</h3>
+                        <p>Obras maestras de autores españoles e hispanoamericanos que han marcado épocas.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">✍️</div>
+                        <h3>Escritura Creativa</h3>
+                        <p>Técnicas de narración, descripción y desarrollo de historias memorables.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">📝</div>
+                        <h3>Gramática</h3>
+                        <p>Reglas, estructuras y normas del español según la Real Academia Española.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">🎭</div>
+                        <h3>Expresión Oral</h3>
+                        <p>Comunicación efectiva, oratoria y expresión dramática.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">🌍</div>
+                        <h3>Variantes del Español</h3>
+                        <p>Dialectos, acentos y variaciones regionales del español en el mundo.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">💭</div>
+                        <h3>Poesía y Verso</h3>
+                        <p>Métrica, rima, figuras literarias y la belleza del lenguaje poético.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 
+    FOOTER: 
+    Pie de página consistente con el diseño principal
+    -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">&copy; 2026 La Atalaya Cultural. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

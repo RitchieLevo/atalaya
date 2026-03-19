@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sala de Química - La Atalaya Cultural">
+
+    <title>Química | La Atalaya Cultural</title>
+
+    <!-- Importación de fuentes Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Enlazar estilos principales -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="salas.css">
+</head>
+
+<body>
+
+    <!-- 
+    HEADER: 
+    Barra de navegación principal que se hereda del index.html
+    Permite al usuario volver al inicio o navegar a otras salas
+    -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">LA ATALAYA</a>
+                <ul class="nav-links">
+                    <li><a href="index.html#hero">Inicio</a></li>
+                    <li><a href="index.html#salas">Salas</a></li>
+                    <li><a href="civicaHistoria.html">Cívica e Historia</a></li>
+                    <li><a href="#">Matemáticas</a></li>
+                    <li><a href="quimica.html">Química</a></li>
+                    <li><a href="#">Español</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN: Contenido principal de la sala -->
+    <main>
+
+        <!-- 
+        SECCIÓN HERO DE LA SALA:
+        Presentación impactante del nombre y descripción de la sala de Química.
+        Similar al hero principal pero con datos específicos de esta sala.
+        -->
+        <section class="hero-sala">
+            <div class="container hero-sala-content">
+                <h1>Desciende al Mundo <span>Molecular</span></h1>
+                <p>Explora los secretos de los átomos, las reacciones químicas y cómo la materia
+                    se transforma constantemente en nuestro universo. Descubre la ciencia detrás de cada elemento.</p>
+                <div class="sala-info">
+                    <span class="info-badge">🧪 Experimental</span>
+                    <span class="info-badge">⚛️ Molecular</span>
+                    <span class="info-badge">🔬 Científico</span>
+                </div>
+            </div>
+            <!-- Elemento decorativo para efecto visual -->
+            <div class="decoration-circle"></div>
+        </section>
+
+        <!-- 
+        SECCIÓN DE CONTENIDO PRINCIPAL:
+        Información general sobre la sala de Química
+        -->
+        <section class="sala-intro">
+            <div class="container">
+                <div class="intro-content">
+                    <h2>Bienvenido a la Sala de Química</h2>
+                    <p>
+                        La química es la ciencia que estudia la composición, estructura y propiedades
+                        de la materia, así como los cambios que experimenta durante las reacciones químicas.
+                        En esta sala aprenderás a ver más allá de lo visible.
+                    </p>
+                    <p>
+                        Desde los elementos básicos de la tabla periódica hasta las complejas moléculas
+                        que forman la vida, cada descubrimiento te acercará a entender el mundo a nivel microscópico
+                        y cómo la química impacta en nuestra vida diaria.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+        SECCIÓN DE VIDEO EXPLICATIVO:
+        Aquí irá el video que subirás posteriormente.
+        He dejado indicaciones claras en los comentarios para que sepas exactamente dónde reemplazar.
+        -->
+        <section class="video-explicativo">
+            <div class="container">
+                <h2>Video Explicativo</h2>
+                <p class="video-subtitle">Aprende los conceptos fundamentales de la química moderna</p>
+
+                <!-- 
+                ESPACIO PARA EL VIDEO:
+                INSTRUCCIONES PARA INSERTAR EL VIDEO:
+                
+                Opción 1: Si tienes un archivo de video local (.mp4, .webm, etc.)
+                ────────────────────────────────────────────────────────────────
+                Reemplaza el comentario de abajo con:
+                <video controls class="video-player">
+                    <source src="ruta/del/video/quimica-intro.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video.
+                </video>
+                
+                Opción 2: Si quieres incrustar desde YouTube
+                ────────────────────────────────────────────────────────────────
+                Reemplaza el comentario de abajo con:
+                <iframe class="video-player" 
+                        src="https://www.youtube.com/embed/VIDEO_ID_AQUI" 
+                        frameborder="0" 
+                        allowfullscreen>
+                </iframe>
+                
+                Opción 3: Si quieres incrustar desde Vimeo
+                ────────────────────────────────────────────────────────────────
+                Reemplaza el comentario de abajo con:
+                <iframe class="video-player" 
+                        src="https://player.vimeo.com/video/VIDEO_ID_AQUI" 
+                        frameborder="0" 
+                        allowfullscreen>
+                </iframe>
+                
+                ────────────────────────────────────────────────────────────────
+                NOTA: El CSS ya está configurado para que el video sea responsive
+                y se adapte a cualquier tamaño de pantalla.
+                ────────────────────────────────────────────────────────────────
+                -->
+
+                <div class="video-container">
+                    <video controls class="video-player">
+                        <source src="videos/ProyectoQuímica.mp4" type="video/mp4">
+                        Tu navegador no soporta la reproducción de video.
+                    </video>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+        SECCIÓN ADICIONAL: Temas cubiertos
+        Organiza los principales temas de la sala de Química
+        -->
+        <section class="temas-cubiertos">
+            <div class="container">
+                <h2>Temas que Exploraremos</h2>
+                <div class="temas-grid">
+                    <article class="tema-card">
+                        <div class="tema-icon">⚛️</div>
+                        <h3>Estructura Atómica</h3>
+                        <p>Protones, neutrones, electrones y la organización de los átomos.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">🧬</div>
+                        <h3>Enlaces Químicos</h3>
+                        <p>Cómo se unen los átomos para formar moléculas y compuestos.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">⚗️</div>
+                        <h3>Reacciones Químicas</h3>
+                        <p>Transformaciones de la materia y procesos de oxidación-reducción.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">🔬</div>
+                        <h3>Tabla Periódica</h3>
+                        <p>Elementos químicos, propiedades y su clasificación sistemática.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">💧</div>
+                        <h3>Química Orgánica</h3>
+                        <p>Compuestos de carbono que forman la base de la vida en la Tierra.</p>
+                    </article>
+
+                    <article class="tema-card">
+                        <div class="tema-icon">🌡️</div>
+                        <h3>Termodinámica Química</h3>
+                        <p>Energía, calor y equilibrio químico en las reacciones.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 
+    FOOTER: 
+    Pie de página consistente con el diseño principal
+    -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">&copy; 2026 La Atalaya Cultural. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
